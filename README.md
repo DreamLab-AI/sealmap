@@ -26,6 +26,8 @@ comparisons; it never executes commands recorded in a review receipt.
 | Prepare selected topics and their cited code for review | `sealmap pack TOPIC-01 --budget 200000` |
 | Keep review findings, observations and delivery claims distinct | `sealmap review init`, `check` and `summary` |
 
+**Review one path through a Rust project.** Start at a symbol, follow its calls and share a focused diagram with the source excerpts behind it. Check the evidence receipt against the export when the review changes hands.
+
 ## Install
 
 Examples below target **0.4.0**. Install the pinned package or build from a

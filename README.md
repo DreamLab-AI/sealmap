@@ -26,6 +26,12 @@ comparisons; it never executes commands recorded in a review receipt.
 | Prepare selected topics and their cited code for review | `sealmap pack TOPIC-01 --budget 200000` |
 | Keep review findings, observations and delivery claims distinct | `sealmap review init`, `check` and `summary` |
 
+## Start with a review question
+
+A Rust function now returns an empty list where it used to return an error. Which callers distinguish those outcomes? Locate the function, follow its callers and keep the relevant spans in a review pack. Record the source revision before asking another person to check the finding.
+
+[Codescape](https://github.com/DreamLab-AI/codescape) can help a group explore the neighbourhood. Sealmap lets the next reviewer check the source behind the claim. Use [VisionCraft](https://github.com/DreamLab-AI/visioncraft) to specify and test the behaviour of the affected callers. Each tool can work independently.
+
 ## Install
 
 Examples below target **0.4.0**. Install the pinned package or build from a
@@ -372,7 +378,7 @@ it does not authenticate a model service or verify its claimed review. See the
 [design](docs/DESIGN.md) and [seal API](https://docs.rs/sealmap-corpus/latest/sealmap_corpus/seal/).
 
 <details>
-<summary><strong>Place in an ecosystem: authored docs, renderers and the Agentbox use case</strong></summary>
+<summary><strong>Place in an ecosystem: authored docs, renderers and the historical Agentbox use case</strong></summary>
 
 Sealmap can be used from a terminal, a CI job, a coding assistant or a Rust
 application. It does not own review scheduling, model credentials, deployment
@@ -391,7 +397,7 @@ In the DreamLab-AI estate, the pieces have separate jobs:
   [Pele](https://github.com/obsidianmd/pele) provide separate diagram-processing
   and rendering capabilities. Successful parsing/rendering does not certify a
   diagram's meaning.
-- Agentbox's `sealmap-review` skill schedules corpus triage and external reviews,
+- Agentbox's `sealmap-review` skill scheduled corpus triage and external reviews,
   preserving their packs and replies. Its external mode sends diagrams only;
   local inline review can inspect source. These are adapter policies.
 
@@ -408,7 +414,7 @@ node "$C" receipts summary docs/review/receipts.json
 
 Receipt subcommands delegate to the Rust CLI and preserve its exit status;
 there is no second evidence validator in the adapter. See the
-[Agentbox skill](https://github.com/DreamLab-AI/agentbox/blob/main/skills/sealmap-review/SKILL.md)
+Agentbox skill (private archive)
 for discovery, privacy, review provenance, scheduling and spend controls.
 Other consumers can adopt the core without those services or policies.
 

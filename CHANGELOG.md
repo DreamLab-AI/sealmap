@@ -2,6 +2,16 @@
 
 All crates in this workspace share one version.
 
+## sealmap-frontend 0.2.0 — 2026-12-27
+
+The deprecated `sealmap-frontend` shim is versioned on its own and is not a
+member of the workspace.
+
+### Changed
+- It re-exports `sealmap-extract` 0.4 instead of 0.2, so no published crate
+  still requires the 0.2 line. The surface it re-exports is whatever
+  `sealmap-extract` 0.4 exports, which differs from 0.2; hence the minor bump.
+
 ## 0.4.0 — 2026-11-03
 
 ### Added

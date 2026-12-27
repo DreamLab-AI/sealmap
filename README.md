@@ -1,11 +1,17 @@
+<div align="center">
+
 # sealmap
 
-**Inspect Rust code and keep review evidence tied to the bytes you examined.**
+### Inspect Rust code and keep review evidence tied to the exact bytes you examined
 
 [![crates.io](https://img.shields.io/crates/v/sealmap.svg)](https://crates.io/crates/sealmap)
 [![docs.rs](https://img.shields.io/docsrs/sealmap)](https://docs.rs/sealmap)
 [![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange)](Cargo.toml)
 [![Licence](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue)](#licence)
+
+[Install](#install) · [Walkthrough](#walk-through-a-small-project) · [Evidence receipts](#turn-a-finding-into-a-checked-evidence-receipt) · [Libraries](#use-the-libraries) · [VisionFlow](#where-sealmap-sits-in-visionflow) · [Limits](#limits-and-evidence)
+
+</div>
 
 Sealmap is a standalone Rust CLI and library. It reads Rust source without
 compiling it, extracts symbols and call flows, and produces Mermaid diagrams,
@@ -25,12 +31,6 @@ comparisons; it never executes commands recorded in a review receipt.
 | Find the current span of a stable symbol | `sealmap resolve 'sym:cargo checkout . total().'` |
 | Prepare selected topics and their cited code for review | `sealmap pack TOPIC-01 --budget 200000` |
 | Keep review findings, observations and delivery claims distinct | `sealmap review init`, `check` and `summary` |
-
-## Start with a review question
-
-A Rust function now returns an empty list where it used to return an error. Which callers distinguish those outcomes? Locate the function, follow its callers and keep the relevant spans in a review pack. Record the source revision before asking another person to check the finding.
-
-[Codescape](https://github.com/DreamLab-AI/codescape) can help a group explore the neighbourhood. Sealmap lets the next reviewer check the source behind the claim. Use [VisionCraft](https://github.com/DreamLab-AI/visioncraft) to specify and test the behaviour of the affected callers. Each tool can work independently.
 
 ## Install
 
@@ -377,48 +377,15 @@ records a reviewer and authoring model and requires different known families;
 it does not authenticate a model service or verify its claimed review. See the
 [design](docs/DESIGN.md) and [seal API](https://docs.rs/sealmap-corpus/latest/sealmap_corpus/seal/).
 
-<details>
-<summary><strong>Place in an ecosystem: authored docs, renderers and the historical Agentbox use case</strong></summary>
+## Where Sealmap sits in VisionFlow
 
-Sealmap can be used from a terminal, a CI job, a coding assistant or a Rust
-application. It does not own review scheduling, model credentials, deployment
-or issue management. A consumer can keep those policies while calling the same
-CLI or library for deterministic extraction and evidence checks.
-
-In the DreamLab-AI estate, the pieces have separate jobs:
-
-- Authored diagram topics carry narratives, architectural decisions and findings.
-  They are reviewed against source; generated output does not replace them. The
-  estate keeps them in one master record, VisionFlow `docs/diagrams`; sealmap's own
-  are its `sealmap` area there.
-- Sealmap supplies Rust views, stable symbol locators, bounded packs and receipt
-  validation. Its packs may contain source, so choose recipients accordingly.
-- [diagram-ir](https://github.com/DreamLab-AI/diagram-ir) and
-  [Pele](https://github.com/obsidianmd/pele) provide separate diagram-processing
-  and rendering capabilities. Successful parsing/rendering does not certify a
-  diagram's meaning.
-- Agentbox's `sealmap-review` skill scheduled corpus triage and external reviews,
-  preserving their packs and replies. Its external mode sends diagrams only;
-  local inline review can inspect source. These are adapter policies.
-
-From an Agentbox checkout with Sealmap 0.4.0 available:
-
-```sh
-C=skills/sealmap-review/scripts/review-cadence.cjs
-node "$C" status
-node "$C" receipts init docs/review/findings.json \
-  --out docs/review/receipts.json
-node "$C" receipts check docs/review/receipts.json --json --require-resolved
-node "$C" receipts summary docs/review/receipts.json
-```
-
-Receipt subcommands delegate to the Rust CLI and preserve its exit status;
-there is no second evidence validator in the adapter. See the
-Agentbox skill (private archive)
-for discovery, privacy, review provenance, scheduling and spend controls.
-Other consumers can adopt the core without those services or policies.
-
-</details>
+| Sibling | Relationship |
+|---|---|
+| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon and master diagram corpus (`docs/diagrams/sealmap/`) |
+| [Stratum](https://github.com/DreamLab-AI/stratum) (`0.1.0-alpha.31`) | Packages the `sealmap-review` skill and workspace command in its optional engineering/diagram modules (succeeded the retired Agentbox adapter) |
+| [VisionCraft](https://github.com/DreamLab-AI/visioncraft) (`0.3.0`) | Consumes Sealmap's receipt contract (`sealmap review init/check/summary`) for imported review findings |
+| [Codescape](https://github.com/DreamLab-AI/codescape) | Complementary 3D visual exploration of call graphs and blast radius |
+| [diagram-ir](https://github.com/DreamLab-AI/diagram-ir) (`0.1.1`) | Format-independent diagram extraction and accessibility self-checks alongside Sealmap's Mermaid writers |
 
 ## Exit codes and development
 

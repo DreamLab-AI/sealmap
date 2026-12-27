@@ -36,7 +36,7 @@ pub fn p90(v: &[u32]) -> u32 {
 pub fn ratio(num: &[u32], den: &[u32]) -> Option<f64> {
     let n: u64 = num.iter().map(|&x| u64::from(x)).sum();
     let d: u64 = den.iter().map(|&x| u64::from(x)).sum();
-    (d > 0).then(|| n as f64 / d as f64)
+    (d > 0).then_some(n as f64 / d as f64)
 }
 
 /// Percentile bootstrap of Σnum/Σden over resampled commits.

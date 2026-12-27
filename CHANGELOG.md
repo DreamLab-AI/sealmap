@@ -8,9 +8,10 @@ The deprecated `sealmap-frontend` shim is versioned on its own and is not a
 member of the workspace.
 
 ### Changed
-- It re-exports `sealmap-extract` 0.4 instead of 0.2, so no published crate
-  still requires the 0.2 line. The surface it re-exports is whatever
-  `sealmap-extract` 0.4 exports, which differs from 0.2; hence the minor bump.
+- It re-exports `sealmap-extract` 0.4 instead of 0.2, so the current version of no published
+  crate requires the 0.2 line. The items it re-exports are the same,
+  now over the `sealmap-model` 0.4 types, which are not interchangeable with
+  the 0.2 ones; hence the minor bump.
 
 ## 0.4.0 — 2026-11-03
 

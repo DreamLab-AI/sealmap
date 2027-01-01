@@ -34,12 +34,12 @@ comparisons; it never executes commands recorded in a review receipt.
 
 ## Install
 
-Examples below target **0.4.0**. Install the pinned package or build from a
+Examples below target **0.4.1**. Install the pinned package or build from a
 checkout of this repository.
 
 ```sh
 # Released package, pinned for reproducibility:
-cargo install sealmap --version 0.4.0 --locked
+cargo install sealmap --version 0.4.1 --locked
 
 # Or, from a checkout of this repository:
 cargo install --path crates/sealmap --locked
@@ -315,7 +315,7 @@ Pin the facade for extraction and generated views:
 
 ```toml
 [dependencies]
-sealmap = { version = "=0.4.0", default-features = false }
+sealmap = { version = "=0.4.1", default-features = false }
 ```
 
 ```rust,no_run
@@ -338,7 +338,7 @@ Or depend on the part you need:
 | [`sealmap-mermaid`](crates/sealmap-mermaid) | Typed Mermaid writers; no dependencies without default features. |
 | [`sealmap-corpus`](crates/sealmap-corpus) | Generated corpus, packs, evidence receipt types/checks and experimental seals. |
 
-For receipts alone, `sealmap-corpus = "=0.4.0"` exposes
+For receipts alone, `sealmap-corpus = "=0.4.1"` exposes
 `review::{findings, validate, artifacts, validate_artifact}` and the serde types.
 Library callers check contracts in memory and must also verify artefact bytes.
 The CLI supplies filesystem confinement and SHA-256 checking. Library examples

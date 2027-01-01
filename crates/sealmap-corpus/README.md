@@ -38,11 +38,11 @@ judge observations. `sealmap review` provides the filesystem/hash-checking CLI.
 
 ```toml
 [dependencies]
-sealmap-corpus = "=0.4.0"
+sealmap-corpus = "=0.4.1"
 ```
 
 No Agentbox or model service is required. Extraction examples below also use
-`sealmap-model = "=0.4.0"` and `sealmap-rust = "=0.4.0"`.
+`sealmap-model = "=0.4.1"` and `sealmap-rust = "=0.4.1"`.
 
 | API | Caller supplies | Result |
 |---|---|---|

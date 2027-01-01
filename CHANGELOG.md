@@ -7,6 +7,7 @@ All crates in this workspace share one version.
 ### Security
 - `serde_json` 1.0.158, now also the lowest version the crates accept, for
   RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659. No other change.
+- The lock file also leaves the yanked `serde` 1.0.229 for 1.0.230.
 
 ## sealmap-frontend 0.2.0 — 2026-12-27
 

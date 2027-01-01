@@ -16,11 +16,11 @@ artefact integrity and consistency, not the truth of every review claim.
 
 ## Install and explore
 
-These commands target 0.4.0. Alternatively, install from a repository checkout
+These commands target 0.4.1. Alternatively, install from a repository checkout
 with `cargo install --path crates/sealmap --locked`.
 
 ```sh
-cargo install sealmap --version 0.4.0 --locked
+cargo install sealmap --version 0.4.1 --locked
 sealmap dense . --stats
 sealmap generate .
 sealmap generate . --check
@@ -93,7 +93,7 @@ unresolved work under the requested policy; 2 usage, parsing or IO error.
 
 ```toml
 [dependencies]
-sealmap = { version = "=0.4.0", default-features = false }
+sealmap = { version = "=0.4.1", default-features = false }
 ```
 
 Disabling default features omits the CLI and parallel extraction. Add `parallel`
